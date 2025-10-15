@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض الصور الزجاجي</title>
+    <style>
+        /* استيراد خط عربي لتحسين شكل النصوص */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop') no-repeat center center/cover;
+            color: white;
+            overflow: hidden; /* لمنع ظهور أي scrollbars غير مرغوبة أثناء التحريك */
+        }
+
+        .glass-container {
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            padding: 40px;
+            text-align: center;
+            max-width: 90%;
+            width: 700px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        #showImagesBtn {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            background-color: transparent;
+            color: white;
+            border-radius: 50px;
+            transition: background-color 0.3s, transform 0.2s;
+            margin-bottom: 20px;
+        }
+
+        #showImagesBtn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        #imageGallery {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        /* ===== التغييرات الجديدة هنا ===== */
+
+        /* 1. الحالة الأولية للصور (مخفية) */
+        #imageGallery img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            
+            /* جعل الصورة شفافة ومُزاحة قليلاً للأسفل */
+            opacity: 0;
+            transform: translateY(20px);
+            
+            /* 2. تحديد التأثير الانتقالي */
+            /* سيتم تحريك كل الخصائص (all) خلال 0.5 ثانية بتأثير (ease-out) */
+            transition: all 0.5s ease-out;
+        }
+        
+        /* 3. جعل الصور تظهر عند إضافة كلاس 'visible' للحاوية */
+        #imageGallery.visible img {
+            opacity: 1; /* إظهار الصورة بالكامل */
+            transform: translateY(0); /* إعادتها لمكانها الأصلي */
+        }
+        
+        /* 4. (اختياري) إضافة تأخير لكل صورة لتظهر واحدة تلو الأخرى */
+        #imageGallery.visible img:nth-child(1) { transition-delay: 0.1s; }
+        #imageGallery.visible img:nth-child(2) { transition-delay: 0.2s; }
+        #imageGallery.visible img:nth-child(3) { transition-delay: 0.3s; }
+        #imageGallery.visible img:nth-child(4) { transition-delay: 0.4s; }
+        #imageGallery.visible img:nth-child(5) { transition-delay: 0.5s; }
+
+    </style>
+</head>
+<body>
+
+    <main class="glass-container">
+        <h1> اضغط هنا لمشاهدا افضل ناس منيوكة في العالم </h1>
+        <button id="showImagesBtn">اظهار الصور</button>
+
+        <!-- لم نعد بحاجة لكلاس .hidden هنا -->
+        <div id="imageGallery">
+            <img src="https://scontent.fcai19-4.fna.fbcdn.net/v/t39.30808-1/547496762_4068456066755276_354729249216401080_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=108&ccb=1-7&_nc_sid=e99d92&_nc_ohc=LUoz0E8QOh0Q7kNvwFNPy_7&_nc_oc=Adm4CypUPjjuYf-eL8YlXu-iEww-aXAmsZk8-nuZ3XDTr8fiRTTd2sggYp4HQrR2UYE&_nc_zt=24&_nc_ht=scontent.fcai19-4.fna&_nc_gid=YbdvscnwU0BYX2W006SFXA&oh=00_AfesgCLWPMQLc15SF7WtVHp_IfPCAL9SBKWPEb4vGsJWJQ&oe=68F5DAB5" alt="صورة 1">
+            <img src="https://scontent.fcai19-4.fna.fbcdn.net/v/t1.6435-9/32748954_2052615638339339_463507450335592448_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=00Qsm8QGxqwQ7kNvwFul_kB&_nc_oc=AdlrG-6K1kA8LysNO9k9T6nBJd-vs6zpn_Wmw8Hd70F3tQ5ubTwAABsAE_maVdLaZOI&_nc_zt=23&_nc_ht=scontent.fcai19-4.fna&_nc_gid=kPGaFtoJNwQTI02QyoDs-w&oh=00_AfcRal1hjwfKhRxKkv5cWT6Atkkku7zITgrkU7VNO3Fvxw&oe=69177393" alt="صورة 2">
+            <img src="https://scontent.fcai19-4.fna.fbcdn.net/v/t39.30808-6/464567833_3778007375800148_6929842991897949982_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=XQZUVnCs4_0Q7kNvwGyRokr&_nc_oc=AdmvRS-pU7dL6FJlutLJYfms5UpbFMkWrZYmucWdSR4ChpoFp7er1YSM7DHOwpg2xWk&_nc_zt=23&_nc_ht=scontent.fcai19-4.fna&_nc_gid=4F10vtckAkE-rSzBQmJGBg&oh=00_AfeTUKdraYXGkNGUxuxTDmJmpvqALXiAe5Yu2pEajr7MYg&oe=68F5ED1F" alt="صورة 3">
+            <img src="https://scontent.fcai19-4.fna.fbcdn.net/v/t39.30808-6/481096291_3879806435620241_7916533046326901521_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=ASUP5jJ7d98Q7kNvwH0H_s8&_nc_oc=AdlIsN3EX-sBS7EibpxGUpjVpNn8M7XVuDxGQHMnf8gw-Ogv74qO895FrapLTcPKVts&_nc_zt=23&_nc_ht=scontent.fcai19-4.fna&_nc_gid=I-JVmRoCuOKZE_uT-engfw&oh=00_Aff9SJnMURGhKyTC_7LHkayBo78rHHv3J75SJeLMXHyvgQ&oe=68F5F69A" alt="صورة 4">
+            <img src="https://scontent.fcai19-4.fna.fbcdn.net/v/t39.30808-6/476252047_3858305207770364_704266972694127668_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=o2E40ZE-O5QQ7kNvwGj9jQV&_nc_oc=AdkLA4QSDonLB_yjH4WL7x-byjebNLZrori63DAZH4jkWnol2iCKXxgHAiNL6X0GMW8&_nc_zt=23&_nc_ht=scontent.fcai19-4.fna&_nc_gid=SbBqmNjT6CECJRc0oEwexw&oh=00_AffUX3cBo4GsoqSBM-BhmNozblITEz6qaU3ptNB9OEzKLQ&oe=68F5EF5B" alt="صورة 5">
+        </div>
+    </main>
+
+    <script>
+        const showButton = document.getElementById('showImagesBtn');
+        const gallery = document.getElementById('imageGallery');
+
+        showButton.addEventListener('click', function() {
+            // ===== التغيير في JavaScript =====
+            // بدلاً من إزالة كلاس، نقوم بإضافة كلاس 'visible' لتفعيل التأثير الانتقالي
+            gallery.classList.add('visible');
+            
+            showButton.textContent = 'هما دول الخولات';
+            showButton.disabled = true;
+        });
+    </script>
+
+</body>
+</html>
